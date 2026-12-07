@@ -1,0 +1,19 @@
+{
+  "name": "massage-study-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm i && npm i --prefix server && npm i --prefix client",
+    "dev": "concurrently -n api,web \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "test": "node test_auth_api.js && node test_api_routes.js && node test_browser_flow.js && node test_phase4_features.js && node test_auth_browser.js && node test_restore_saved_image.js",
+    "test:image:restore": "node test_restore_saved_image.js",
+    "test:auth:api": "node test_auth_api.js",
+    "test:auth:browser": "node test_auth_browser.js",
+    "test:api": "node test_api_routes.js",
+    "test:flow": "node test_browser_flow.js",
+    "test:features": "node test_phase4_features.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
